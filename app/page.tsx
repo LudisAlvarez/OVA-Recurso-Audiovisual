@@ -55,6 +55,7 @@ interface ContentSection {
   subtitle: string;
   text: string;
   icon: React.ReactNode;
+  image?: string;
 }
 
 interface QuizQuestion {
@@ -96,17 +97,20 @@ const modules: Module[] = [
         {
           subtitle: "Por que son importantes?",
           text: "Tu contrasena es como la llave de tu casa digital. Una contrasena debil es como dejar la puerta abierta para que cualquiera entre a tu vida privada.",
-          icon: <Lock className="w-6 h-6 text-primary" />
+          icon: <Lock className="w-6 h-6 text-primary" />,
+          image: "/images/content/password-key.jpg"
         },
         {
           subtitle: "Caracteristicas de una contrasena fuerte",
           text: "Minimo 12 caracteres\nCombina mayusculas, minusculas, numeros y simbolos\nNo uses informacion personal (nombres, fechas)\nUsa frases en lugar de palabras simples",
-          icon: <Shield className="w-6 h-6 text-accent" />
+          icon: <Shield className="w-6 h-6 text-accent" />,
+          image: "/images/content/password-strong.jpg"
         },
         {
           subtitle: "Tecnica del Passphrase",
           text: "En lugar de perro123, usa algo como MiPerro@Come3Galletas! Es mas facil de recordar y mucho mas segura.",
-          icon: <Brain className="w-6 h-6 text-primary" />
+          icon: <Brain className="w-6 h-6 text-primary" />,
+          image: "/images/content/thinking-brain.jpg"
         }
       ],
       tips: [
@@ -158,17 +162,20 @@ const modules: Module[] = [
         {
           subtitle: "Que es la huella digital?",
           text: "Todo lo que haces en internet deja un rastro: comentarios, fotos, likes, ubicaciones. Esta informacion puede ser recopilada y usada sin que lo sepas.",
-          icon: <Fingerprint className="w-6 h-6 text-primary" />
+          icon: <Fingerprint className="w-6 h-6 text-primary" />,
+          image: "/images/content/digital-footprint.jpg"
         },
         {
           subtitle: "Informacion que debes proteger",
           text: "Direccion de casa y escuela\nNumeros de telefono\nContrasenas y datos bancarios\nFotos intimas o comprometedoras\nRutinas diarias y ubicacion en tiempo real",
-          icon: <Shield className="w-6 h-6 text-accent" />
+          icon: <Shield className="w-6 h-6 text-accent" />,
+          image: "/images/content/privacy-shield.jpg"
         },
         {
           subtitle: "Configuracion de privacidad",
           text: "Revisa siempre la configuracion de privacidad de tus redes sociales. Asegurate de que solo tus amigos puedan ver tu contenido y desactiva la geolocalizacion.",
-          icon: <Target className="w-6 h-6 text-primary" />
+          icon: <Target className="w-6 h-6 text-primary" />,
+          image: "/images/content/social-media-safe.jpg"
         }
       ],
       tips: [
@@ -220,17 +227,20 @@ const modules: Module[] = [
         {
           subtitle: "Que es el Phishing?",
           text: "Es una tecnica de engano donde criminales se hacen pasar por empresas o personas de confianza para robarte informacion personal como contrasenas o datos bancarios.",
-          icon: <AlertTriangle className="w-6 h-6 text-destructive" />
+          icon: <AlertTriangle className="w-6 h-6 text-destructive" />,
+          image: "/images/content/phishing-hook.jpg"
         },
         {
           subtitle: "Senales de alerta",
           text: "Mensajes urgentes que piden accion inmediata\nErrores ortograficos y gramaticales\nEnlaces sospechosos o acortados\nRemitentes desconocidos\nOfertas demasiado buenas para ser verdad",
-          icon: <BadgeAlert className="w-6 h-6 text-warning" />
+          icon: <BadgeAlert className="w-6 h-6 text-warning" />,
+          image: "/images/content/fake-email.jpg"
         },
         {
           subtitle: "Tipos comunes de estafas",
           text: "Emails falsos de bancos o empresas\nSorteos y premios inexistentes\nMensajes de WhatsApp pidiendo codigos\nPerfiles falsos en redes sociales\nTiendas online fraudulentas",
-          icon: <UserX className="w-6 h-6 text-destructive" />
+          icon: <UserX className="w-6 h-6 text-destructive" />,
+          image: "/images/content/fake-email.jpg"
         }
       ],
       tips: [
@@ -282,17 +292,20 @@ const modules: Module[] = [
         {
           subtitle: "Piensa antes de publicar",
           text: "Antes de compartir algo, preguntate: Me gustaria que mis padres, profesores o futuros empleadores vean esto? Todo lo que publicas puede permanecer en internet para siempre.",
-          icon: <Brain className="w-6 h-6 text-primary" />
+          icon: <Brain className="w-6 h-6 text-primary" />,
+          image: "/images/content/social-media-safe.jpg"
         },
         {
           subtitle: "Respeto en linea",
           text: "No participes en ciberbullying\nRespeta las opiniones diferentes\nNo compartas contenido de otros sin permiso\nReporta comportamientos abusivos\nSe amable, hay personas reales detras de cada perfil",
-          icon: <Heart className="w-6 h-6 text-destructive" />
+          icon: <Heart className="w-6 h-6 text-destructive" />,
+          image: "/images/content/cyberbullying.jpg"
         },
         {
           subtitle: "Equilibrio digital",
           text: "Las redes sociales pueden ser adictivas. Establece limites de tiempo, desactiva notificaciones innecesarias y recuerda que la vida real es mas importante.",
-          icon: <Target className="w-6 h-6 text-accent" />
+          icon: <Target className="w-6 h-6 text-accent" />,
+          image: "/images/content/thinking-brain.jpg"
         }
       ],
       tips: [
@@ -344,17 +357,20 @@ const modules: Module[] = [
         {
           subtitle: "Peligros del WiFi publico",
           text: "Las redes WiFi publicas (cafeterias, centros comerciales, aeropuertos) pueden ser inseguras. Los hackers pueden interceptar tu informacion si no te proteges.",
-          icon: <Wifi className="w-6 h-6 text-warning" />
+          icon: <Wifi className="w-6 h-6 text-warning" />,
+          image: "/images/content/wifi-danger.jpg"
         },
         {
           subtitle: "Como protegerte",
           text: "Evita acceder a bancos o cuentas importantes en WiFi publico\nUsa una VPN cuando sea posible\nVerifica que los sitios usen HTTPS (candadito)\nDesactiva la conexion automatica a redes\nUsa tus datos moviles para cosas sensibles",
-          icon: <Shield className="w-6 h-6 text-primary" />
+          icon: <Shield className="w-6 h-6 text-primary" />,
+          image: "/images/content/vpn-protection.jpg"
         },
         {
           subtitle: "Tu red en casa",
           text: "Asegurate de que tu WiFi de casa tenga una contrasena fuerte. Cambia la contrasena predeterminada del router y actualiza el firmware regularmente.",
-          icon: <Lock className="w-6 h-6 text-accent" />
+          icon: <Lock className="w-6 h-6 text-accent" />,
+          image: "/images/content/password-strong.jpg"
         }
       ],
       tips: [
@@ -812,15 +828,27 @@ function ContentView({
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: index * 0.1 }}
-                    className="bg-secondary/50 rounded-2xl p-6"
+                    className="bg-secondary/50 rounded-2xl overflow-hidden"
                   >
-                    <div className="flex items-center gap-3 mb-4">
-                      {section.icon}
-                      <h2 className="text-xl font-semibold text-foreground">{section.subtitle}</h2>
+                    {section.image && (
+                      <div className="relative h-48 w-full overflow-hidden">
+                        <img 
+                          src={section.image} 
+                          alt={section.subtitle}
+                          className="w-full h-full object-cover"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-secondary/90 via-secondary/30 to-transparent" />
+                      </div>
+                    )}
+                    <div className="p-6">
+                      <div className="flex items-center gap-3 mb-4">
+                        {section.icon}
+                        <h2 className="text-xl font-semibold text-foreground">{section.subtitle}</h2>
+                      </div>
+                      <p className="text-muted-foreground whitespace-pre-line leading-relaxed">
+                        {section.text}
+                      </p>
                     </div>
-                    <p className="text-muted-foreground whitespace-pre-line leading-relaxed">
-                      {section.text}
-                    </p>
                   </motion.div>
                 ))}
 
@@ -911,59 +939,72 @@ function QuizView({
         animate={{ opacity: 1, scale: 1 }}
         className="max-w-2xl mx-auto text-center"
       >
-        <div className="bg-card border border-border rounded-3xl p-8">
-          <motion.div
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
-            transition={{ type: "spring", delay: 0.2 }}
-          >
-            {score >= 70 ? (
-              <div className="w-24 h-24 mx-auto mb-6 bg-success/20 rounded-full flex items-center justify-center">
-                <Trophy className="w-12 h-12 text-success" />
-              </div>
-            ) : (
-              <div className="w-24 h-24 mx-auto mb-6 bg-warning/20 rounded-full flex items-center justify-center">
-                <Star className="w-12 h-12 text-warning" />
-              </div>
-            )}
-          </motion.div>
-
-          <h2 className="text-3xl font-bold mb-4 text-foreground">
-            {score >= 70 ? "Excelente trabajo!" : "Buen intento!"}
-          </h2>
-          
-          <p className="text-muted-foreground mb-6">
-            {score >= 70 
-              ? "Has demostrado un gran conocimiento sobre seguridad digital." 
-              : "Repasa el contenido y vuelve a intentarlo para mejorar tu puntuacion."}
-          </p>
-
-          <div className="bg-secondary/50 rounded-2xl p-6 mb-8">
-            <div className="text-5xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent mb-2">
-              {score}%
-            </div>
-            <p className="text-muted-foreground">
-              {correctAnswers} de {module.quiz.length} respuestas correctas
-            </p>
+        <div className="bg-card border border-border rounded-3xl overflow-hidden">
+          {/* Trophy/Result Image */}
+          <div className="relative h-40 overflow-hidden">
+            <img 
+              src="/images/content/quiz-trophy.jpg" 
+              alt="Resultado del quiz"
+              className="w-full h-full object-cover"
+            />
+            <div className={`absolute inset-0 ${score >= 70 ? 'bg-success/40' : 'bg-warning/40'}`} />
+            <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent" />
           </div>
+          
+          <div className="p-8">
+            <motion.div
+              initial={{ scale: 0 }}
+              animate={{ scale: 1 }}
+              transition={{ type: "spring", delay: 0.2 }}
+            >
+              {score >= 70 ? (
+                <div className="w-24 h-24 mx-auto mb-6 bg-success/20 rounded-full flex items-center justify-center">
+                  <Trophy className="w-12 h-12 text-success" />
+                </div>
+              ) : (
+                <div className="w-24 h-24 mx-auto mb-6 bg-warning/20 rounded-full flex items-center justify-center">
+                  <Star className="w-12 h-12 text-warning" />
+                </div>
+              )}
+            </motion.div>
 
-          <div className="flex gap-4">
-            <motion.button
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              onClick={onBack}
-              className="flex-1 bg-secondary text-secondary-foreground font-bold py-4 px-6 rounded-xl"
-            >
-              Revisar contenido
-            </motion.button>
-            <motion.button
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              onClick={() => onComplete(score)}
-              className="flex-1 bg-gradient-to-r from-primary to-accent text-primary-foreground font-bold py-4 px-6 rounded-xl"
-            >
-              Continuar
-            </motion.button>
+            <h2 className="text-3xl font-bold mb-4 text-foreground">
+              {score >= 70 ? "Excelente trabajo!" : "Buen intento!"}
+            </h2>
+            
+            <p className="text-muted-foreground mb-6">
+              {score >= 70 
+                ? "Has demostrado un gran conocimiento sobre seguridad digital." 
+                : "Repasa el contenido y vuelve a intentarlo para mejorar tu puntuacion."}
+            </p>
+
+            <div className="bg-secondary/50 rounded-2xl p-6 mb-8">
+              <div className="text-5xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent mb-2">
+                {score}%
+              </div>
+              <p className="text-muted-foreground">
+                {correctAnswers} de {module.quiz.length} respuestas correctas
+              </p>
+            </div>
+
+            <div className="flex gap-4">
+              <motion.button
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                onClick={onBack}
+                className="flex-1 bg-secondary text-secondary-foreground font-bold py-4 px-6 rounded-xl"
+              >
+                Revisar contenido
+              </motion.button>
+              <motion.button
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                onClick={() => onComplete(score)}
+                className="flex-1 bg-gradient-to-r from-primary to-accent text-primary-foreground font-bold py-4 px-6 rounded-xl"
+              >
+                Continuar
+              </motion.button>
+            </div>
           </div>
         </div>
       </motion.div>
@@ -991,8 +1032,26 @@ function QuizView({
 
       <ProgressBar current={currentQuestion + 1} total={module.quiz.length} />
 
-      <div className="bg-card border border-border rounded-3xl p-8 mt-6">
-        <h2 className="text-2xl font-bold mb-8 text-foreground text-balance">{question.question}</h2>
+      <div className="bg-card border border-border rounded-3xl overflow-hidden mt-6">
+        {/* Quiz Header Image */}
+        <div className="relative h-32 overflow-hidden">
+          <img 
+            src="/images/content/thinking-brain.jpg" 
+            alt="Quiz"
+            className="w-full h-full object-cover"
+          />
+          <div className={`absolute inset-0 bg-gradient-to-br ${module.color} opacity-50`} />
+          <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent" />
+          <div className="absolute bottom-4 left-6 right-6">
+            <div className="flex items-center gap-2 text-white">
+              <Brain className="w-5 h-5" />
+              <span className="font-semibold">Quiz - {module.title}</span>
+            </div>
+          </div>
+        </div>
+        
+        <div className="p-8">
+          <h2 className="text-2xl font-bold mb-8 text-foreground text-balance">{question.question}</h2>
 
         <div className="space-y-4">
           {question.options.map((option, index) => (
@@ -1077,6 +1136,7 @@ function QuizView({
             <ArrowRight className="w-5 h-5" />
           </motion.button>
         )}
+        </div>
       </div>
     </motion.div>
   );
