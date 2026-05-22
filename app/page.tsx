@@ -64,6 +64,15 @@ interface QuizQuestion {
   explanation: string;
 }
 
+// Module images mapping
+const moduleImages: { [key: number]: string } = {
+  1: "/images/module-passwords.jpg",
+  2: "/images/module-privacy.jpg",
+  3: "/images/module-phishing.jpg",
+  4: "/images/module-social.jpg",
+  5: "/images/module-wifi.jpg",
+};
+
 // Module Data with Videos
 const modules: Module[] = [
   {
@@ -644,28 +653,35 @@ function ModuleCard({
     <motion.div
       whileHover={{ scale: 1.02, y: -5 }}
       whileTap={{ scale: 0.98 }}
-      className="relative cursor-pointer rounded-2xl p-6 bg-card border border-border overflow-hidden group"
+      className="relative cursor-pointer rounded-2xl bg-card border border-border overflow-hidden group"
       onClick={onClick}
     >
-      <div className={`absolute inset-0 bg-gradient-to-br ${module.color} opacity-10 group-hover:opacity-20 transition-opacity`} />
-      
-      <div className="relative z-10">
-        <div className="flex items-start justify-between mb-4">
-          <div className={`p-3 rounded-xl bg-gradient-to-br ${module.color}`}>
+      {/* Module Image */}
+      <div className="relative h-40 overflow-hidden">
+        <img 
+          src={moduleImages[module.id]} 
+          alt={module.title}
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+        />
+        <div className={`absolute inset-0 bg-gradient-to-t ${module.color} opacity-40`} />
+        <div className="absolute top-3 left-3">
+          <div className={`p-2 rounded-xl bg-background/80 backdrop-blur-sm`}>
             {module.icon}
           </div>
-          {isCompleted && (
-            <motion.div
-              initial={{ scale: 0 }}
-              animate={{ scale: 1 }}
-              className="flex items-center gap-1 bg-success/20 text-success px-2 py-1 rounded-full text-sm"
-            >
-              <CheckCircle2 className="w-4 h-4" />
-              <span>{score}%</span>
-            </motion.div>
-          )}
         </div>
-        
+        {isCompleted && (
+          <motion.div
+            initial={{ scale: 0 }}
+            animate={{ scale: 1 }}
+            className="absolute top-3 right-3 flex items-center gap-1 bg-success/90 text-white px-2 py-1 rounded-full text-sm backdrop-blur-sm"
+          >
+            <CheckCircle2 className="w-4 h-4" />
+            <span>{score}%</span>
+          </motion.div>
+        )}
+      </div>
+      
+      <div className="p-5">
         <h3 className="text-xl font-bold mb-2 text-foreground">{module.title}</h3>
         <p className="text-muted-foreground text-sm mb-4">{module.description}</p>
         
@@ -711,15 +727,25 @@ function ContentView({
       exit={{ opacity: 0, y: -20 }}
       className="max-w-5xl mx-auto"
     >
-      <button
-        onClick={onBack}
-        className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors mb-6"
-      >
-        <ArrowLeft className="w-5 h-5" />
-        <span>Volver a modulos</span>
-      </button>
-
       <div className="bg-card border border-border rounded-3xl overflow-hidden mb-8">
+        {/* Module Header Image */}
+        <div className="relative h-48 md:h-56 overflow-hidden">
+          <img 
+            src={moduleImages[module.id]} 
+            alt={module.title}
+            className="w-full h-full object-cover"
+          />
+          <div className={`absolute inset-0 bg-gradient-to-t ${module.color} opacity-50`} />
+          <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent" />
+          <button
+            onClick={onBack}
+            className="absolute top-4 left-4 flex items-center gap-2 text-white bg-black/30 hover:bg-black/50 backdrop-blur-sm px-3 py-2 rounded-lg transition-colors"
+          >
+            <ArrowLeft className="w-5 h-5" />
+            <span>Volver</span>
+          </button>
+        </div>
+
         <div className="p-6 border-b border-border">
           <div className="flex items-center gap-4 mb-4">
             <div className={`p-3 rounded-xl bg-gradient-to-br ${module.color}`}>
@@ -1091,24 +1117,38 @@ function WelcomeSection() {
     <motion.section
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="text-center mb-12"
+      className="mb-12"
     >
-      <motion.div
-        animate={{ y: [0, -10, 0] }}
-        transition={{ repeat: Infinity, duration: 3 }}
-        className="inline-block mb-6"
-      >
-        <div className="w-20 h-20 mx-auto bg-gradient-to-br from-primary to-accent rounded-2xl flex items-center justify-center">
-          <Shield className="w-10 h-10 text-primary-foreground" />
+      {/* Hero Image Section */}
+      <div className="relative rounded-3xl overflow-hidden mb-8">
+        <img 
+          src="/images/hero-cybersecurity.jpg" 
+          alt="Seguridad Digital - Estudiante protegido en el mundo digital"
+          className="w-full h-64 md:h-80 object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
+        <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+          >
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-14 h-14 bg-gradient-to-br from-primary to-accent rounded-2xl flex items-center justify-center">
+                <Shield className="w-8 h-8 text-primary-foreground" />
+              </div>
+              <div>
+                <h1 className="text-3xl md:text-4xl font-bold text-foreground">
+                  Bienvenido a <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">CiberSeguro</span>
+                </h1>
+              </div>
+            </div>
+            <p className="text-lg text-muted-foreground max-w-2xl text-balance">
+              Aprende a protegerte en el mundo digital de forma interactiva con videos, narracion y cuestionarios.
+            </p>
+          </motion.div>
         </div>
-      </motion.div>
-      
-      <h1 className="text-4xl md:text-5xl font-bold mb-4 text-foreground text-balance">
-        Bienvenido a <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">CiberSeguro</span>
-      </h1>
-      <p className="text-xl text-muted-foreground max-w-2xl mx-auto text-balance mb-6">
-        Aprende a protegerte en el mundo digital de forma interactiva con videos, narracion y cuestionarios.
-      </p>
+      </div>
 
       <div className="flex flex-wrap items-center justify-center gap-4">
         <div className="flex items-center gap-2 bg-secondary px-4 py-2 rounded-full">
